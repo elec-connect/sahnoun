@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>BEN HAOUALA Sahnoun - Domotique, Maintenance & IoT</title>
+    <title>BEN HAOUALA Sahnoun - Formateur, Gérant ELEC-CONNECT, Expert IoT</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* ----- Variables & reset ----- */
@@ -23,6 +23,7 @@
             --dark: #2c3e50;
             --text: #333;
             --text-light: #777;
+            --gold: #f1c40f;
         }
 
         html {
@@ -265,6 +266,13 @@
             margin-bottom: 5px;
         }
 
+        .personal-info .title {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
         .personal-details {
             display: flex;
             flex-wrap: wrap;
@@ -297,7 +305,7 @@
         .hero {
             height: 100vh;
             background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
-                url('https://source.unsplash.com/random/1920x1080/?technology,industry') no-repeat center center/cover;
+                url('https://source.unsplash.com/random/1920x1080/?technology,training') no-repeat center center/cover;
             display: flex;
             align-items: center;
             text-align: center;
@@ -306,7 +314,43 @@
 
         .hero-content h1 {
             font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content .badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
             margin-bottom: 20px;
+        }
+
+        .hero-content .badge-hero {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-formateur {
+            background: var(--gold);
+            color: #333;
+        }
+
+        .badge-gerant {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .badge-master {
+            background: var(--iot);
+            color: #fff;
+        }
+
+        .badge-technicien {
+            background: var(--secondary);
+            color: #fff;
         }
 
         .hero-content p {
@@ -369,6 +413,7 @@
         .icon-domotique { color: var(--secondary); }
         .icon-maintenance { color: var(--accent); }
         .icon-iot { color: var(--iot); }
+        .icon-formation { color: var(--gold); }
 
         /* ----- Domaines d'expertise ----- */
         .expertise-section {
@@ -377,7 +422,7 @@
 
         .expertise-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
             gap: 30px;
         }
 
@@ -409,6 +454,11 @@
 
         .expertise-header.iot {
             background: var(--iot);
+        }
+
+        .expertise-header.formation {
+            background: var(--gold);
+            color: #333;
         }
 
         .expertise-header h3 {
@@ -459,6 +509,10 @@
             color: var(--iot);
         }
 
+        .expertise-list .fa-chalkboard-teacher {
+            color: var(--gold);
+        }
+
         /* ----- À propos ----- */
         .about-content {
             display: flex;
@@ -486,8 +540,23 @@
 
         .about-text h3 {
             font-size: 1.8rem;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             color: var(--primary);
+        }
+
+        .about-text .about-titles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .about-text .about-titles span {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
         .about-text p {
@@ -522,6 +591,11 @@
         .skill-iot {
             background: var(--iot);
             color: #fff;
+        }
+
+        .skill-formation {
+            background: var(--gold);
+            color: #333;
         }
 
         .skill-website {
@@ -700,6 +774,11 @@
         .badge-iot {
             background: var(--iot);
             color: #fff;
+        }
+
+        .badge-formation {
+            background: var(--gold);
+            color: #333;
         }
 
         /* ----- Contact ----- */
@@ -1001,13 +1080,14 @@
             <!-- Photo + identité sous le header -->
             <div class="header-info">
                 <div class="header-photo">
-                    <img src="documents/sahnoun.jpg" alt="BEN HAOUALA Sahnoun">
+                    <img src="sahnoun.jpg" alt="BEN HAOUALA Sahnoun">
                 </div>
                 <div class="personal-info">
                     <h1>BEN HAOUALA Sahnoun</h1>
+                    <div class="title" data-key="header-title">Formateur | Gérant ELEC-CONNECT | Master en Informatique Industrielle</div>
                     <div class="personal-details">
                         <span class="detail-item"><i class="fas fa-phone"></i> +216 XX XXX XXX</span>
-                        <span class="detail-item"><i class="fas fa-envelope"></i> sahnoun@example.com</span>
+                        <span class="detail-item"><i class="fas fa-envelope"></i> sahnoun@elec-connect.tn</span>
                         <span class="detail-item"><i class="fas fa-map-marker-alt"></i> <span data-key="location">Tunisie</span></span>
                         <span class="detail-item"><i class="fas fa-calendar-alt"></i> <span data-key="age">24 ans</span></span>
                         <span class="detail-item"><i class="fas fa-globe"></i> <a href="https://www.elec-connect.tn" target="_blank">www.elec-connect.tn</a></span>
@@ -1022,7 +1102,13 @@
         <div class="container">
             <div class="hero-content">
                 <h1>BEN HAOUALA Sahnoun</h1>
-                <p data-key="hero-text">Technicien Supérieur en Génie Électrique — Expert en <strong>Domotique &amp; Maisons Connectées</strong>, <strong>Maintenance Industrielle</strong> et <strong>Développement IoT &amp; Applications Mobiles</strong></p>
+                <div class="badges">
+                    <span class="badge-hero badge-formateur"><i class="fas fa-chalkboard-teacher"></i> Formateur</span>
+                    <span class="badge-hero badge-gerant"><i class="fas fa-building"></i> Gérant ELEC-CONNECT</span>
+                    <span class="badge-hero badge-master"><i class="fas fa-graduation-cap"></i> Master en Informatique Industrielle</span>
+                    <span class="badge-hero badge-technicien"><i class="fas fa-microchip"></i> Technicien Supérieur</span>
+                </div>
+                <p data-key="hero-text">Expert en <strong>Domotique &amp; Maisons Connectées</strong>, <strong>Maintenance Industrielle</strong>, <strong>Développement IoT &amp; Applications Mobiles</strong> — Formateur et Gérant d'entreprise</p>
                 <div class="hero-btns">
                     <a href="#contact" class="btn" data-key="hero-contact">Me contacter</a>
                     <a href="#projets" class="btn btn-outline" data-key="hero-projects">Voir mes projets</a>
@@ -1060,21 +1146,21 @@
                     <p data-key="spec3-desc">Conception d'API REST, développement d'applications Android pour piloter des équipements électriques via IoT (MQTT, HTTP).</p>
                 </div>
                 <div class="specialty-card">
-                    <div class="specialty-icon icon-domotique"><i class="fas fa-microchip"></i></div>
-                    <h3 data-key="spec4-title">Automatisme &amp; IoT</h3>
-                    <p data-key="spec4-desc">Programmation d'automates (S7-1200), protocoles MQTT, KNX, Zigbee, supervision et télégestion.</p>
+                    <div class="specialty-icon icon-formation"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3 data-key="spec4-title">Formation &amp; Pédagogie</h3>
+                    <p data-key="spec4-desc">Formateur en centres de formation professionnelle, transmission des compétences en génie électrique, domotique et IoT.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Expertises : 3 cartes -->
+    <!-- Expertises : 4 cartes -->
     <section class="expertise-section" id="expertise">
         <div class="container">
             <div class="section-title">
                 <h2 data-key="expertise-title">Domaines d'Expertise</h2>
             </div>
-            <p class="section-subtitle" data-key="expertise-subtitle">Trois compétences clés au service de l'industrie, de l'habitat connecté et de l'IoT</p>
+            <p class="section-subtitle" data-key="expertise-subtitle">Quatre compétences clés au service de l'industrie, de l'habitat connecté et de la formation</p>
             <div class="expertise-grid">
 
                 <!-- Carte 1 : Domotique -->
@@ -1090,7 +1176,6 @@
                             <li><i class="fas fa-check-circle"></i> <span data-key="exp1-3">Gestion d'énergie domestique (chauffage, éclairage, solaire)</span></li>
                             <li><i class="fas fa-check-circle"></i> <span data-key="exp1-4">Sécurité : vidéosurveillance, détecteurs, serrures connectées</span></li>
                             <li><i class="fas fa-check-circle"></i> <span data-key="exp1-5">Assistants vocaux : Amazon Alexa, Google Home</span></li>
-                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-6">Tableaux de bord et supervision à distance</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1108,7 +1193,6 @@
                             <li><i class="fas fa-wrench"></i> <span data-key="exp2-3">Diagnostic de pannes (électriques, mécaniques, automatismes)</span></li>
                             <li><i class="fas fa-wrench"></i> <span data-key="exp2-4">Montage, câblage et mise en service d'armoires électriques</span></li>
                             <li><i class="fas fa-wrench"></i> <span data-key="exp2-5">Maintenance d'automates (S7-1200, S7-300), variateurs et moteurs</span></li>
-                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-6">Normes de sécurité électrique (NF C 15-100, IEC)</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1126,7 +1210,23 @@
                             <li><i class="fas fa-code"></i> <span data-key="exp3-3">Communication MQTT / HTTP avec équipements électriques</span></li>
                             <li><i class="fas fa-code"></i> <span data-key="exp3-4">Transformation de systèmes manuels en solutions IoT connectées</span></li>
                             <li><i class="fas fa-code"></i> <span data-key="exp3-5">Bases de données (MySQL, Firebase) pour la télémétrie</span></li>
-                            <li><i class="fas fa-code"></i> <span data-key="exp3-6">Interfaces utilisateur pour le pilotage à distance</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Carte 4 : Formation -->
+                <div class="expertise-card">
+                    <div class="expertise-header formation">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3 data-key="exp4-title">Formation &amp; Pédagogie</h3>
+                    </div>
+                    <div class="expertise-content">
+                        <ul class="expertise-list">
+                            <li><i class="fas fa-chalkboard-teacher"></i> <span data-key="exp4-1">Formateur en centres de formation professionnelle</span></li>
+                            <li><i class="fas fa-chalkboard-teacher"></i> <span data-key="exp4-2">Transmission des compétences en génie électrique</span></li>
+                            <li><i class="fas fa-chalkboard-teacher"></i> <span data-key="exp4-3">Formation en domotique, automatisme et IoT</span></li>
+                            <li><i class="fas fa-chalkboard-teacher"></i> <span data-key="exp4-4">Élaboration de programmes pédagogiques</span></li>
+                            <li><i class="fas fa-chalkboard-teacher"></i> <span data-key="exp4-5">Accompagnement des apprenants vers l'insertion professionnelle</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1143,12 +1243,18 @@
             </div>
             <div class="about-content">
                 <div class="about-img">
-                    <img src="documents/sahnoun.jpg" alt="BEN HAOUALA Sahnoun">
+                    <img src="sahnoun.jpg" alt="BEN HAOUALA Sahnoun">
                 </div>
                 <div class="about-text">
-                    <h3 data-key="about-subtitle">Technicien Supérieur en Génie Électrique</h3>
-                    <p data-key="about-p1">Passionné par l'innovation technologique, je maîtrise trois domaines complémentaires : la <strong>domotique et les maisons connectées</strong>, la <strong>maintenance industrielle</strong>, et le <strong>développement IoT &amp; applications mobiles</strong>. Cette triple compétence me permet d'intervenir aussi bien dans l'habitat intelligent que dans l'environnement industriel, en connectant les systèmes grâce à l'IoT.</p>
-                    <p data-key="about-p2">Je conçois des solutions domotiques sur mesure, développe des API et applications Android pour piloter des équipements électriques à distance, et assure la maintenance des systèmes automatisés. Mon approche allie rigueur technique, innovation et optimisation des performances.</p>
+                    <h3 data-key="about-subtitle">BEN HAOUALA Sahnoun</h3>
+                    <div class="about-titles">
+                        <span class="badge-hero badge-formateur" style="font-size:0.8rem;"><i class="fas fa-chalkboard-teacher"></i> Formateur</span>
+                        <span class="badge-hero badge-gerant" style="font-size:0.8rem;"><i class="fas fa-building"></i> Gérant ELEC-CONNECT</span>
+                        <span class="badge-hero badge-master" style="font-size:0.8rem;"><i class="fas fa-graduation-cap"></i> Master en Informatique Industrielle</span>
+                        <span class="badge-hero badge-technicien" style="font-size:0.8rem;"><i class="fas fa-microchip"></i> Technicien Supérieur</span>
+                    </div>
+                    <p data-key="about-p1">Passionné par l'innovation technologique et la transmission des savoirs, je cumule trois casquettes complémentaires : <strong>Formateur</strong> en centres de formation professionnelle, <strong>Gérant et Fondateur</strong> de l'entreprise ELEC-CONNECT, et <strong>Expert technique</strong> en domotique, maintenance industrielle et développement IoT.</p>
+                    <p data-key="about-p2">Titulaire d'un <strong>Master en Informatique Industrielle</strong> et d'un diplôme de <strong>Technicien Supérieur en Génie Électrique</strong>, je conçois des solutions domotiques sur mesure, développe des API et applications Android pour piloter des équipements électriques à distance, et assure la maintenance des systèmes automatisés. Je partage également mon expertise en tant que formateur pour préparer la prochaine génération de techniciens.</p>
                     <p>
                         <i class="fas fa-globe" style="color: var(--secondary);"></i> 
                         <span data-key="about-website">Retrouvez plus d'informations sur mon site professionnel :</span>
@@ -1158,12 +1264,13 @@
                         <span class="skill skill-highlight" data-key="skill1">Domotique</span>
                         <span class="skill skill-accent" data-key="skill2">Maintenance industrielle</span>
                         <span class="skill skill-iot" data-key="skill3">API & Android</span>
-                        <span class="skill" data-key="skill4">KNX / Zigbee</span>
-                        <span class="skill" data-key="skill5">Home Assistant</span>
-                        <span class="skill" data-key="skill6">S7-1200</span>
-                        <span class="skill" data-key="skill7">GMAO</span>
-                        <span class="skill" data-key="skill8">MQTT / REST</span>
-                        <span class="skill" data-key="skill9">Kotlin / Java</span>
+                        <span class="skill skill-formation" data-key="skill4">Formation</span>
+                        <span class="skill" data-key="skill5">KNX / Zigbee</span>
+                        <span class="skill" data-key="skill6">Home Assistant</span>
+                        <span class="skill" data-key="skill7">S7-1200</span>
+                        <span class="skill" data-key="skill8">GMAO</span>
+                        <span class="skill" data-key="skill9">MQTT / REST</span>
+                        <span class="skill" data-key="skill10">Kotlin / Java</span>
                         <span class="skill skill-website"><a href="https://www.elec-connect.tn" target="_blank"><i class="fas fa-globe"></i> elec-connect.tn</a></span>
                     </div>
                 </div>
@@ -1235,45 +1342,47 @@
                 <h2 data-key="experience-title">Expérience Professionnelle</h2>
             </div>
             <div class="timeline">
+                <!-- Item 1 : Gérant ELEC-CONNECT -->
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <h3><i class="fas fa-home"></i> <span data-key="exp-item1-title">Chargé de projets domotique</span></h3>
-                        <h4 data-key="exp-item1-sub">Smart Home Solutions | 2023 - 2024</h4>
+                        <h3><i class="fas fa-building"></i> <span data-key="exp-item1-title">Gérant &amp; Fondateur - ELEC-CONNECT</span></h3>
+                        <h4 data-key="exp-item1-sub">2024 - Présent</h4>
                         <p>
-                            <span class="badge badge-domotique" data-key="badge-domotique">Domotique</span>
-                            <span data-key="exp-item1-desc">Étude, conception et déploiement de solutions domotiques pour particuliers et bureaux. Intégration KNX, Zigbee, Home Assistant.</span>
+                            <span class="badge badge-gerant" style="background:var(--accent);">Gérant</span>
+                            <span data-key="exp-item1-desc">Création et gestion de l'entreprise spécialisée en domotique, maintenance industrielle et solutions IoT. Pilotage des projets, relation client et développement commercial.</span>
                         </p>
                     </div>
                 </div>
+                <!-- Item 2 : Formateur -->
                 <div class="timeline-item right">
                     <div class="timeline-content">
-                        <h3><i class="fas fa-tools"></i> <span data-key="exp-item2-title">Technicien Maintenance</span></h3>
-                        <h4 data-key="exp-item2-sub">Entreprise ABC Industrie | 2022 - 2023</h4>
+                        <h3><i class="fas fa-chalkboard-teacher"></i> <span data-key="exp-item2-title">Formateur en Génie Électrique</span></h3>
+                        <h4 data-key="exp-item2-sub">Centres de Formation Professionnelle | 2023 - Présent</h4>
                         <p>
-                            <span class="badge badge-maintenance" data-key="badge-maintenance">Maintenance</span>
-                            <span data-key="exp-item2-desc">Maintenance des automates (S7-1200), supervision des lignes de production, optimisation des temps d'arrêt.</span>
+                            <span class="badge badge-formation">Formation</span>
+                            <span data-key="exp-item2-desc">Formation des apprenants en génie électrique, domotique, automatisme et IoT. Élaboration de programmes pédagogiques et accompagnement vers l'insertion professionnelle.</span>
                         </p>
                     </div>
                 </div>
+                <!-- Item 3 : Chargé de projets domotique -->
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <h3><i class="fas fa-code"></i> <span data-key="exp-item3-title">Développeur IoT - Freelance</span></h3>
-                        <h4 data-key="exp-item3-sub">Projets personnels | 2023 - 2024</h4>
+                        <h3><i class="fas fa-home"></i> <span data-key="exp-item3-title">Chargé de projets domotique</span></h3>
+                        <h4 data-key="exp-item3-sub">Smart Home Solutions | 2023 - 2024</h4>
                         <p>
-                            <span class="badge badge-iot" data-key="badge-iot">IoT</span>
-                            <span data-key="exp-item3-desc">Conception d'API REST et d'applications Android pour le pilotage d'équipements électriques via MQTT. Transformation de systèmes manuels en solutions connectées.</span>
+                            <span class="badge badge-domotique" data-key="badge-domotique">Domotique</span>
+                            <span data-key="exp-item3-desc">Étude, conception et déploiement de solutions domotiques pour particuliers et bureaux. Intégration KNX, Zigbee, Home Assistant.</span>
                         </p>
                     </div>
                 </div>
+                <!-- Item 4 : Technicien Maintenance -->
                 <div class="timeline-item right">
                     <div class="timeline-content">
-                        <h3><i class="fas fa-graduation-cap"></i> <span data-key="exp-item4-title">Projet de fin d'études</span></h3>
-                        <h4 data-key="exp-item4-sub">Institut Supérieur des Technologies</h4>
+                        <h3><i class="fas fa-tools"></i> <span data-key="exp-item4-title">Technicien Maintenance</span></h3>
+                        <h4 data-key="exp-item4-sub">Entreprise ABC Industrie | 2022 - 2023</h4>
                         <p>
-                            <span class="badge badge-domotique" data-key="badge-domotique">Domotique</span>
                             <span class="badge badge-maintenance" data-key="badge-maintenance">Maintenance</span>
-                            <span class="badge badge-iot" data-key="badge-iot">IoT</span>
-                            <span data-key="exp-item4-desc">Conception d'une maison connectée autonome en énergie, avec application Android de pilotage et étude de maintenance préventive.</span>
+                            <span data-key="exp-item4-desc">Maintenance des automates (S7-1200), supervision des lignes de production, optimisation des temps d'arrêt.</span>
                         </p>
                     </div>
                 </div>
@@ -1290,7 +1399,7 @@
             <div class="contact-content">
                 <div class="contact-info">
                     <h3 data-key="contact-subtitle">Parlons de votre projet</h3>
-                    <p style="color: var(--text-light); margin-bottom: 20px;" data-key="contact-text">Que ce soit pour une maison connectée, une maintenance industrielle ou une solution IoT sur mesure, je suis à votre écoute.</p>
+                    <p style="color: var(--text-light); margin-bottom: 20px;" data-key="contact-text">Que ce soit pour une maison connectée, une maintenance industrielle, une solution IoT sur mesure ou une formation, je suis à votre écoute.</p>
                     <div class="contact-details">
                         <div class="contact-detail">
                             <i class="fas fa-phone"></i>
@@ -1298,7 +1407,7 @@
                         </div>
                         <div class="contact-detail">
                             <i class="fas fa-envelope"></i>
-                            <span>sahnoun@example.com</span>
+                            <span>sahnoun@elec-connect.tn</span>
                         </div>
                         <div class="contact-detail">
                             <i class="fas fa-map-marker-alt"></i>
@@ -1342,7 +1451,7 @@
             <div class="footer-content">
                 <div class="footer-about">
                     <a href="#" class="logo-footer"><i class="fas fa-bolt"></i>ELEC-<span>CONNECT</span></a>
-                    <p style="margin-top: 15px;" data-key="footer-desc">Technicien Supérieur en Génie Électrique — Expert en Domotique, Maintenance Industrielle et Développement IoT &amp; Android.</p>
+                    <p style="margin-top: 15px;" data-key="footer-desc">Formateur en Génie Électrique — Gérant d'ELEC-CONNECT — Expert en Domotique, Maintenance Industrielle et Développement IoT &amp; Android.</p>
                     <a href="https://www.elec-connect.tn" target="_blank" class="website-link">
                         <i class="fas fa-globe"></i> www.elec-connect.tn
                     </a>
@@ -1401,7 +1510,8 @@
                 "nav-contact": "Contact",
                 "location": "Tunisie",
                 "age": "24 ans",
-                "hero-text": "Technicien Supérieur en Génie Électrique — Expert en <strong>Domotique &amp; Maisons Connectées</strong>, <strong>Maintenance Industrielle</strong> et <strong>Développement IoT &amp; Applications Mobiles</strong>",
+                "header-title": "Formateur | Gérant ELEC-CONNECT | Master en Informatique Industrielle",
+                "hero-text": "Expert en <strong>Domotique &amp; Maisons Connectées</strong>, <strong>Maintenance Industrielle</strong>, <strong>Développement IoT &amp; Applications Mobiles</strong> — Formateur et Gérant d'entreprise",
                 "hero-contact": "Me contacter",
                 "hero-projects": "Voir mes projets",
                 "hero-website": "Découvrir mon site www.elec-connect.tn",
@@ -1413,45 +1523,49 @@
                 "spec2-desc": "Maintenance préventive et corrective, GMAO, diagnostic de pannes, optimisation des lignes de production.",
                 "spec3-title": "Développement API &amp; Android IoT",
                 "spec3-desc": "Conception d'API REST, développement d'applications Android pour piloter des équipements électriques via IoT (MQTT, HTTP).",
-                "spec4-title": "Automatisme &amp; IoT",
-                "spec4-desc": "Programmation d'automates (S7-1200), protocoles MQTT, KNX, Zigbee, supervision et télégestion.",
+                "spec4-title": "Formation &amp; Pédagogie",
+                "spec4-desc": "Formateur en centres de formation professionnelle, transmission des compétences en génie électrique, domotique et IoT.",
                 "expertise-title": "Domaines d'Expertise",
-                "expertise-subtitle": "Trois compétences clés au service de l'industrie, de l'habitat connecté et de l'IoT",
+                "expertise-subtitle": "Quatre compétences clés au service de l'industrie, de l'habitat connecté et de la formation",
                 "exp1-title": "Domotique &amp; Maisons Connectées",
                 "exp1-1": "Protocoles : KNX, Zigbee, Z-Wave, WiFi, MQTT",
                 "exp1-2": "Centrales : Home Assistant, Jeedom, Vera",
                 "exp1-3": "Gestion d'énergie domestique (chauffage, éclairage, solaire)",
                 "exp1-4": "Sécurité : vidéosurveillance, détecteurs, serrures connectées",
                 "exp1-5": "Assistants vocaux : Amazon Alexa, Google Home",
-                "exp1-6": "Tableaux de bord et supervision à distance",
                 "exp2-title": "Maintenance Industrielle",
                 "exp2-1": "Maintenance préventive et corrective",
                 "exp2-2": "GMAO et gestion des interventions",
                 "exp2-3": "Diagnostic de pannes (électriques, mécaniques, automatismes)",
                 "exp2-4": "Montage, câblage et mise en service d'armoires électriques",
                 "exp2-5": "Maintenance d'automates (S7-1200, S7-300), variateurs et moteurs",
-                "exp2-6": "Normes de sécurité électrique (NF C 15-100, IEC)",
                 "exp3-title": "Développement API &amp; Android IoT",
                 "exp3-1": "Conception d'API RESTful (Node.js, Flask, Spring Boot)",
                 "exp3-2": "Développement d'applications Android (Kotlin, Java)",
                 "exp3-3": "Communication MQTT / HTTP avec équipements électriques",
                 "exp3-4": "Transformation de systèmes manuels en solutions IoT connectées",
                 "exp3-5": "Bases de données (MySQL, Firebase) pour la télémétrie",
-                "exp3-6": "Interfaces utilisateur pour le pilotage à distance",
+                "exp4-title": "Formation &amp; Pédagogie",
+                "exp4-1": "Formateur en centres de formation professionnelle",
+                "exp4-2": "Transmission des compétences en génie électrique",
+                "exp4-3": "Formation en domotique, automatisme et IoT",
+                "exp4-4": "Élaboration de programmes pédagogiques",
+                "exp4-5": "Accompagnement des apprenants vers l'insertion professionnelle",
                 "about-title": "À Propos",
-                "about-subtitle": "Technicien Supérieur en Génie Électrique",
-                "about-p1": "Passionné par l'innovation technologique, je maîtrise trois domaines complémentaires : la <strong>domotique et les maisons connectées</strong>, la <strong>maintenance industrielle</strong>, et le <strong>développement IoT &amp; applications mobiles</strong>. Cette triple compétence me permet d'intervenir aussi bien dans l'habitat intelligent que dans l'environnement industriel, en connectant les systèmes grâce à l'IoT.",
-                "about-p2": "Je conçois des solutions domotiques sur mesure, développe des API et applications Android pour piloter des équipements électriques à distance, et assure la maintenance des systèmes automatisés. Mon approche allie rigueur technique, innovation et optimisation des performances.",
+                "about-subtitle": "BEN HAOUALA Sahnoun",
+                "about-p1": "Passionné par l'innovation technologique et la transmission des savoirs, je cumule trois casquettes complémentaires : <strong>Formateur</strong> en centres de formation professionnelle, <strong>Gérant et Fondateur</strong> de l'entreprise ELEC-CONNECT, et <strong>Expert technique</strong> en domotique, maintenance industrielle et développement IoT.",
+                "about-p2": "Titulaire d'un <strong>Master en Informatique Industrielle</strong> et d'un diplôme de <strong>Technicien Supérieur en Génie Électrique</strong>, je conçois des solutions domotiques sur mesure, développe des API et applications Android pour piloter des équipements électriques à distance, et assure la maintenance des systèmes automatisés. Je partage également mon expertise en tant que formateur pour préparer la prochaine génération de techniciens.",
                 "about-website": "Retrouvez plus d'informations sur mon site professionnel :",
                 "skill1": "Domotique",
                 "skill2": "Maintenance industrielle",
                 "skill3": "API & Android",
-                "skill4": "KNX / Zigbee",
-                "skill5": "Home Assistant",
-                "skill6": "S7-1200",
-                "skill7": "GMAO",
-                "skill8": "MQTT / REST",
-                "skill9": "Kotlin / Java",
+                "skill4": "Formation",
+                "skill5": "KNX / Zigbee",
+                "skill6": "Home Assistant",
+                "skill7": "S7-1200",
+                "skill8": "GMAO",
+                "skill9": "MQTT / REST",
+                "skill10": "Kotlin / Java",
                 "projects-title": "Projets Réalisés",
                 "proj1-title": "Maison connectée 100% domotique",
                 "proj1-desc": "Conception et déploiement d'une solution complète : éclairage, chauffage, volets, sécurité, assistants vocaux et supervision.",
@@ -1460,30 +1574,31 @@
                 "proj3-title": "Application Android pour pilotage IoT",
                 "proj3-desc": "Développement d'une app Android et d'une API REST pour contrôler à distance des équipements électriques (éclairage, moteurs, capteurs).",
                 "experience-title": "Expérience Professionnelle",
-                "exp-item1-title": "Chargé de projets domotique",
-                "exp-item1-sub": "Smart Home Solutions | 2023 - 2024",
-                "exp-item1-desc": "Étude, conception et déploiement de solutions domotiques pour particuliers et bureaux. Intégration KNX, Zigbee, Home Assistant.",
-                "exp-item2-title": "Technicien Maintenance",
-                "exp-item2-sub": "Entreprise ABC Industrie | 2022 - 2023",
-                "exp-item2-desc": "Maintenance des automates (S7-1200), supervision des lignes de production, optimisation des temps d'arrêt.",
-                "exp-item3-title": "Développeur IoT - Freelance",
-                "exp-item3-sub": "Projets personnels | 2023 - 2024",
-                "exp-item3-desc": "Conception d'API REST et d'applications Android pour le pilotage d'équipements électriques via MQTT. Transformation de systèmes manuels en solutions connectées.",
-                "exp-item4-title": "Projet de fin d'études",
-                "exp-item4-sub": "Institut Supérieur des Technologies",
-                "exp-item4-desc": "Conception d'une maison connectée autonome en énergie, avec application Android de pilotage et étude de maintenance préventive.",
+                "exp-item1-title": "Gérant &amp; Fondateur - ELEC-CONNECT",
+                "exp-item1-sub": "2024 - Présent",
+                "exp-item1-desc": "Création et gestion de l'entreprise spécialisée en domotique, maintenance industrielle et solutions IoT. Pilotage des projets, relation client et développement commercial.",
+                "exp-item2-title": "Formateur en Génie Électrique",
+                "exp-item2-sub": "Centres de Formation Professionnelle | 2023 - Présent",
+                "exp-item2-desc": "Formation des apprenants en génie électrique, domotique, automatisme et IoT. Élaboration de programmes pédagogiques et accompagnement vers l'insertion professionnelle.",
+                "exp-item3-title": "Chargé de projets domotique",
+                "exp-item3-sub": "Smart Home Solutions | 2023 - 2024",
+                "exp-item3-desc": "Étude, conception et déploiement de solutions domotiques pour particuliers et bureaux. Intégration KNX, Zigbee, Home Assistant.",
+                "exp-item4-title": "Technicien Maintenance",
+                "exp-item4-sub": "Entreprise ABC Industrie | 2022 - 2023",
+                "exp-item4-desc": "Maintenance des automates (S7-1200), supervision des lignes de production, optimisation des temps d'arrêt.",
                 "badge-domotique": "Domotique",
                 "badge-maintenance": "Maintenance",
                 "badge-iot": "IoT",
+                "badge-formation": "Formation",
                 "contact-title": "Contactez-moi",
                 "contact-subtitle": "Parlons de votre projet",
-                "contact-text": "Que ce soit pour une maison connectée, une maintenance industrielle ou une solution IoT sur mesure, je suis à votre écoute.",
+                "contact-text": "Que ce soit pour une maison connectée, une maintenance industrielle, une solution IoT sur mesure ou une formation, je suis à votre écoute.",
                 "form-name": "Votre nom",
                 "form-email": "Votre email",
                 "form-subject": "Objet",
                 "form-message": "Décrivez votre besoin...",
                 "form-send": "Envoyer",
-                "footer-desc": "Technicien Supérieur en Génie Électrique — Expert en Domotique, Maintenance Industrielle et Développement IoT &amp; Android.",
+                "footer-desc": "Formateur en Génie Électrique — Gérant d'ELEC-CONNECT — Expert en Domotique, Maintenance Industrielle et Développement IoT &amp; Android.",
                 "footer-links-title": "Liens rapides",
                 "footer-social-title": "Suivez-moi",
                 "copyright": "© 2025 BEN HAOUALA Sahnoun — ELEC-CONNECT. Tous droits réservés."
@@ -1498,7 +1613,8 @@
                 "nav-contact": "Contact",
                 "location": "Tunisia",
                 "age": "24 years old",
-                "hero-text": "Senior Electrical Engineering Technician — Expert in <strong>Home Automation &amp; Smart Homes</strong>, <strong>Industrial Maintenance</strong> and <strong>IoT Development &amp; Mobile Apps</strong>",
+                "header-title": "Trainer | CEO ELEC-CONNECT | Master in Industrial Computing",
+                "hero-text": "Expert in <strong>Home Automation &amp; Smart Homes</strong>, <strong>Industrial Maintenance</strong>, <strong>IoT Development &amp; Mobile Apps</strong> — Trainer and Business Owner",
                 "hero-contact": "Contact me",
                 "hero-projects": "View my projects",
                 "hero-website": "Discover my website www.elec-connect.tn",
@@ -1510,45 +1626,49 @@
                 "spec2-desc": "Preventive and corrective maintenance, CMMS, fault diagnosis, production line optimization.",
                 "spec3-title": "API &amp; Android IoT Development",
                 "spec3-desc": "REST API design, Android app development to control electrical equipment via IoT (MQTT, HTTP).",
-                "spec4-title": "Automation &amp; IoT",
-                "spec4-desc": "PLC programming (S7-1200), MQTT, KNX, Zigbee protocols, supervision and remote management.",
+                "spec4-title": "Training &amp; Pedagogy",
+                "spec4-desc": "Trainer in vocational training centers, teaching electrical engineering, home automation and IoT.",
                 "expertise-title": "Areas of Expertise",
-                "expertise-subtitle": "Three key skills serving industry, connected homes and IoT",
+                "expertise-subtitle": "Four key skills serving industry, connected homes and training",
                 "exp1-title": "Home Automation &amp; Smart Homes",
                 "exp1-1": "Protocols: KNX, Zigbee, Z-Wave, WiFi, MQTT",
                 "exp1-2": "Hubs: Home Assistant, Jeedom, Vera",
                 "exp1-3": "Home energy management (heating, lighting, solar)",
                 "exp1-4": "Security: video surveillance, detectors, smart locks",
                 "exp1-5": "Voice assistants: Amazon Alexa, Google Home",
-                "exp1-6": "Dashboards and remote supervision",
                 "exp2-title": "Industrial Maintenance",
                 "exp2-1": "Preventive and corrective maintenance",
                 "exp2-2": "CMMS and intervention management",
                 "exp2-3": "Fault diagnosis (electrical, mechanical, automation)",
                 "exp2-4": "Assembly, wiring and commissioning of electrical cabinets",
                 "exp2-5": "Maintenance of PLCs (S7-1200, S7-300), drives and motors",
-                "exp2-6": "Electrical safety standards (NF C 15-100, IEC)",
                 "exp3-title": "API &amp; Android IoT Development",
                 "exp3-1": "RESTful API design (Node.js, Flask, Spring Boot)",
                 "exp3-2": "Android application development (Kotlin, Java)",
                 "exp3-3": "MQTT / HTTP communication with electrical equipment",
                 "exp3-4": "Transforming manual systems into connected IoT solutions",
                 "exp3-5": "Databases (MySQL, Firebase) for telemetry",
-                "exp3-6": "User interfaces for remote control",
+                "exp4-title": "Training &amp; Pedagogy",
+                "exp4-1": "Trainer in vocational training centers",
+                "exp4-2": "Teaching electrical engineering skills",
+                "exp4-3": "Training in home automation, automation and IoT",
+                "exp4-4": "Development of educational programs",
+                "exp4-5": "Supporting learners towards professional integration",
                 "about-title": "About Me",
-                "about-subtitle": "Senior Electrical Engineering Technician",
-                "about-p1": "Passionate about technological innovation, I master three complementary fields: <strong>home automation and smart homes</strong>, <strong>industrial maintenance</strong>, and <strong>IoT development &amp; mobile applications</strong>. This triple expertise allows me to intervene in smart buildings, industrial environments, and connect systems through IoT.",
-                "about-p2": "I design custom home automation solutions, develop APIs and Android apps to control electrical equipment remotely, and ensure the maintenance of automated systems. My approach combines technical rigor, innovation, and performance optimization.",
+                "about-subtitle": "BEN HAOUALA Sahnoun",
+                "about-p1": "Passionate about technological innovation and knowledge sharing, I combine three complementary roles: <strong>Trainer</strong> in vocational training centers, <strong>CEO and Founder</strong> of ELEC-CONNECT, and <strong>Technical Expert</strong> in home automation, industrial maintenance and IoT development.",
+                "about-p2": "Holder of a <strong>Master's degree in Industrial Computing</strong> and a <strong>Senior Technician diploma in Electrical Engineering</strong>, I design custom home automation solutions, develop APIs and Android apps to remotely control electrical equipment, and ensure the maintenance of automated systems. I also share my expertise as a trainer to prepare the next generation of technicians.",
                 "about-website": "Find more information on my professional website:",
                 "skill1": "Home Automation",
                 "skill2": "Industrial Maintenance",
                 "skill3": "API & Android",
-                "skill4": "KNX / Zigbee",
-                "skill5": "Home Assistant",
-                "skill6": "S7-1200",
-                "skill7": "CMMS",
-                "skill8": "MQTT / REST",
-                "skill9": "Kotlin / Java",
+                "skill4": "Training",
+                "skill5": "KNX / Zigbee",
+                "skill6": "Home Assistant",
+                "skill7": "S7-1200",
+                "skill8": "CMMS",
+                "skill9": "MQTT / REST",
+                "skill10": "Kotlin / Java",
                 "projects-title": "Completed Projects",
                 "proj1-title": "100% smart connected home",
                 "proj1-desc": "Design and deployment of a complete solution: lighting, heating, shutters, security, voice assistants and supervision.",
@@ -1557,30 +1677,31 @@
                 "proj3-title": "Android app for IoT control",
                 "proj3-desc": "Development of an Android app and REST API to remotely control electrical equipment (lighting, motors, sensors).",
                 "experience-title": "Professional Experience",
-                "exp-item1-title": "Home Automation Project Manager",
-                "exp-item1-sub": "Smart Home Solutions | 2023 - 2024",
-                "exp-item1-desc": "Study, design and deployment of home automation solutions for individuals and offices. Integration of KNX, Zigbee, Home Assistant.",
-                "exp-item2-title": "Maintenance Technician",
-                "exp-item2-sub": "ABC Industry Company | 2022 - 2023",
-                "exp-item2-desc": "Maintenance of PLCs (S7-1200), production line supervision, downtime optimization.",
-                "exp-item3-title": "IoT Developer - Freelance",
-                "exp-item3-sub": "Personal Projects | 2023 - 2024",
-                "exp-item3-desc": "Design of REST APIs and Android apps for controlling electrical equipment via MQTT. Transforming manual systems into connected solutions.",
-                "exp-item4-title": "Final Year Project",
-                "exp-item4-sub": "Higher Institute of Technology",
-                "exp-item4-desc": "Design of an energy-autonomous connected home with Android control app and preventive maintenance study.",
+                "exp-item1-title": "CEO &amp; Founder - ELEC-CONNECT",
+                "exp-item1-sub": "2024 - Present",
+                "exp-item1-desc": "Creation and management of a company specializing in home automation, industrial maintenance and IoT solutions. Project management, client relations and business development.",
+                "exp-item2-title": "Trainer in Electrical Engineering",
+                "exp-item2-sub": "Vocational Training Centers | 2023 - Present",
+                "exp-item2-desc": "Training learners in electrical engineering, home automation, automation and IoT. Development of educational programs and support for professional integration.",
+                "exp-item3-title": "Home Automation Project Manager",
+                "exp-item3-sub": "Smart Home Solutions | 2023 - 2024",
+                "exp-item3-desc": "Study, design and deployment of home automation solutions for individuals and offices. Integration of KNX, Zigbee, Home Assistant.",
+                "exp-item4-title": "Maintenance Technician",
+                "exp-item4-sub": "ABC Industry Company | 2022 - 2023",
+                "exp-item4-desc": "Maintenance of PLCs (S7-1200), production line supervision, downtime optimization.",
                 "badge-domotique": "Home Automation",
                 "badge-maintenance": "Maintenance",
                 "badge-iot": "IoT",
+                "badge-formation": "Training",
                 "contact-title": "Contact Me",
                 "contact-subtitle": "Let's talk about your project",
-                "contact-text": "Whether for a smart home, industrial maintenance or a custom IoT solution, I'm here to listen.",
+                "contact-text": "Whether for a smart home, industrial maintenance, a custom IoT solution or training, I'm here to listen.",
                 "form-name": "Your name",
                 "form-email": "Your email",
                 "form-subject": "Subject",
                 "form-message": "Describe your needs...",
                 "form-send": "Send",
-                "footer-desc": "Senior Electrical Engineering Technician — Expert in Home Automation, Industrial Maintenance and IoT &amp; Android Development.",
+                "footer-desc": "Trainer in Electrical Engineering — CEO of ELEC-CONNECT — Expert in Home Automation, Industrial Maintenance and IoT &amp; Android Development.",
                 "footer-links-title": "Quick Links",
                 "footer-social-title": "Follow me",
                 "copyright": "© 2025 BEN HAOUALA Sahnoun — ELEC-CONNECT. All rights reserved."
