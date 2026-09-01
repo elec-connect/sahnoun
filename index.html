@@ -1,27 +1,28 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BEN HAOUALA Sahnoun - Technicien Supérieur en Génie Électrique</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BEN HAOUALA Sahnoun - Domotique, Maintenance & IoT</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Variables et styles globaux */
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
-            --text: #333;
-            --text-light: #777;
-        }
-
+        /* ----- Variables & reset ----- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --iot: #8e44ad;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #777;
         }
 
         html {
@@ -68,11 +69,18 @@
             transform: translateX(-50%);
         }
 
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
         .btn {
             display: inline-block;
             padding: 12px 30px;
             background: var(--secondary);
-            color: white;
+            color: #fff;
             border: none;
             border-radius: 5px;
             cursor: pointer;
@@ -84,7 +92,7 @@
         .btn:hover {
             background: #2980b9;
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
         .btn-pdf {
@@ -98,13 +106,70 @@
         }
 
         .btn-pdf:hover {
-            background: #c0392b;
+            background: #d35400;
         }
 
-        /* Header */
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        .btn-website {
+            background: #27ae60;
+            padding: 10px 25px;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-website:hover {
+            background: #1e8449;
+        }
+
+        .btn-website i {
+            font-size: 1.1rem;
+        }
+
+        /* ----- Langue Switch ----- */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px;
+        }
+
+        .lang-switch button {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .lang-switch button:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .lang-switch button.active {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        /* ----- Header ----- */
         header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             position: fixed;
             width: 100%;
             top: 0;
@@ -116,6 +181,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
+            flex-wrap: wrap;
         }
 
         .logo {
@@ -123,15 +189,23 @@
             font-weight: 700;
             color: var(--primary);
             text-decoration: none;
+            letter-spacing: 1px;
         }
 
         .logo span {
             color: var(--secondary);
         }
 
+        .logo i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
         .nav-links {
             display: flex;
             list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
         .nav-links li {
@@ -155,12 +229,15 @@
             cursor: pointer;
         }
 
-        /* Header Info */
+        /* Header infos (photo + identité) */
         .header-info {
             display: flex;
             align-items: center;
             gap: 20px;
             margin-top: 10px;
+            padding-bottom: 10px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
         }
 
         .header-photo {
@@ -169,6 +246,7 @@
             border-radius: 50%;
             overflow: hidden;
             border: 3px solid var(--secondary);
+            flex-shrink: 0;
         }
 
         .header-photo img {
@@ -205,14 +283,25 @@
             color: var(--secondary);
         }
 
-        /* Hero Section */
+        .detail-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .detail-item a:hover {
+            color: var(--secondary);
+        }
+
+        /* ----- Hero ----- */
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://source.unsplash.com/random/1920x1080/?industrial,automation') no-repeat center center/cover;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://source.unsplash.com/random/1920x1080/?technology,industry') no-repeat center center/cover;
             display: flex;
             align-items: center;
             text-align: center;
-            color: white;
+            color: #fff;
         }
 
         .hero-content h1 {
@@ -223,7 +312,7 @@
         .hero-content p {
             font-size: 1.2rem;
             margin-bottom: 30px;
-            max-width: 700px;
+            max-width: 800px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -232,34 +321,29 @@
             display: flex;
             justify-content: center;
             gap: 15px;
+            flex-wrap: wrap;
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
+        .hero-website {
+            margin-top: 25px;
         }
 
-        .btn-outline:hover {
-            background: white;
-            color: var(--primary);
-        }
-
-        /* Spécialités */
+        /* ----- Spécialités ----- */
         .specialties {
             background: var(--light);
         }
 
         .specialties-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
             gap: 30px;
         }
 
         .specialty-card {
-            background: white;
+            background: #fff;
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             text-align: center;
             transition: transform 0.3s;
         }
@@ -270,7 +354,6 @@
 
         .specialty-icon {
             font-size: 2.5rem;
-            color: var(--secondary);
             margin-bottom: 20px;
         }
 
@@ -283,7 +366,100 @@
             color: var(--text-light);
         }
 
-        /* À propos */
+        .icon-domotique { color: var(--secondary); }
+        .icon-maintenance { color: var(--accent); }
+        .icon-iot { color: var(--iot); }
+
+        /* ----- Domaines d'expertise ----- */
+        .expertise-section {
+            background: var(--light);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            gap: 30px;
+        }
+
+        .expertise-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .expertise-header {
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .expertise-header.domotique {
+            background: var(--secondary);
+        }
+
+        .expertise-header.maintenance {
+            background: var(--accent);
+        }
+
+        .expertise-header.iot {
+            background: var(--iot);
+        }
+
+        .expertise-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .expertise-header i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .expertise-content {
+            padding: 20px;
+        }
+
+        .expertise-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .expertise-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .expertise-list li:last-child {
+            border-bottom: none;
+        }
+
+        .expertise-list i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .expertise-list .fa-check-circle {
+            color: var(--secondary);
+        }
+
+        .expertise-list .fa-wrench {
+            color: var(--accent);
+        }
+
+        .expertise-list .fa-code {
+            color: var(--iot);
+        }
+
+        /* ----- À propos ----- */
         .about-content {
             display: flex;
             align-items: center;
@@ -295,7 +471,7 @@
             max-width: 300px;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         .about-img img {
@@ -335,108 +511,49 @@
 
         .skill-highlight {
             background: var(--secondary);
-            color: white;
+            color: #fff;
         }
 
-        /* Maintenance et Automatisme Section */
-        .maintenance-automation {
-            background: var(--light);
+        .skill-accent {
+            background: var(--accent);
+            color: #fff;
         }
 
-        .ma-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+        .skill-iot {
+            background: var(--iot);
+            color: #fff;
         }
 
-        .ma-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        .skill-website {
+            background: #27ae60;
+            color: #fff;
         }
 
-        .ma-header {
-            background: var(--primary);
-            color: white;
-            padding: 20px;
-            text-align: center;
+        .skill-website a {
+            color: #fff;
+            text-decoration: none;
         }
 
-        .ma-header h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+        .skill-website a:hover {
+            text-decoration: underline;
         }
 
-        .ma-content {
-            padding: 20px;
-        }
-
-        .ma-list {
-            list-style: none;
-            margin-top: 15px;
-        }
-
-        .ma-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            align-items: center;
-        }
-
-        .ma-list li:last-child {
-            border-bottom: none;
-        }
-
-        .ma-list i {
-            color: var(--secondary);
-            margin-right: 10px;
-        }
-
-        .s7-1200 {
-            background: var(--secondary);
-            color: white;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 15px;
-        }
-
-        .s7-1200 h4 {
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        .s7-features {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .s7-feature {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 8px;
-            border-radius: 3px;
-            text-align: center;
-            font-size: 0.85rem;
-        }
-
-        /* Projets */
+        /* ----- Projets ----- */
         .projects {
-            background: white;
+            background: #fff;
         }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
             gap: 30px;
         }
 
         .project-card {
-            background: white;
+            background: #fff;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             transition: transform 0.3s;
         }
 
@@ -489,7 +606,7 @@
             color: var(--text-light);
         }
 
-        /* Expérience */
+        /* ----- Expérience (Timeline) ----- */
         .timeline {
             position: relative;
             max-width: 800px;
@@ -519,7 +636,7 @@
             position: absolute;
             width: 20px;
             height: 20px;
-            background-color: white;
+            background-color: #fff;
             border: 4px solid var(--secondary);
             border-radius: 50%;
             top: 15px;
@@ -541,9 +658,9 @@
 
         .timeline-content {
             padding: 20px;
-            background-color: white;
+            background-color: #fff;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
         .timeline-content h3 {
@@ -556,7 +673,36 @@
             margin-bottom: 10px;
         }
 
-        /* Contact */
+        .timeline-content i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .timeline-content .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .badge-domotique {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .badge-maintenance {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .badge-iot {
+            background: var(--iot);
+            color: #fff;
+        }
+
+        /* ----- Contact ----- */
         .contact-content {
             display: flex;
             gap: 50px;
@@ -586,12 +732,22 @@
             width: 40px;
             height: 40px;
             background: var(--secondary);
-            color: white;
+            color: #fff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-right: 15px;
+        }
+
+        .contact-detail a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-detail a:hover {
+            color: var(--secondary);
         }
 
         .contact-form {
@@ -615,10 +771,10 @@
             resize: vertical;
         }
 
-        /* Footer */
+        /* ----- Footer ----- */
         footer {
             background: var(--primary);
-            color: white;
+            color: #fff;
             padding: 50px 0 20px;
         }
 
@@ -626,20 +782,57 @@
             display: flex;
             justify-content: space-between;
             margin-bottom: 30px;
+            flex-wrap: wrap;
         }
 
         .footer-about {
             flex: 2;
             margin-right: 50px;
+            min-width: 200px;
         }
 
         .footer-links, .footer-social {
             flex: 1;
+            min-width: 150px;
         }
 
         .footer-about h3, .footer-links h3, .footer-social h3 {
             margin-bottom: 20px;
             font-size: 1.3rem;
+        }
+
+        .footer-about .logo-footer {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .footer-about .logo-footer span {
+            color: var(--secondary);
+        }
+
+        .footer-about .logo-footer i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .footer-about .website-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-about .website-link:hover {
+            color: #2ecc71;
+        }
+
+        .footer-about .website-link i {
+            margin-right: 5px;
         }
 
         .footer-links ul {
@@ -671,10 +864,11 @@
             justify-content: center;
             width: 40px;
             height: 40px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255,0.1);
             border-radius: 50%;
-            color: white;
+            color: #fff;
             transition: all 0.3s;
+            text-decoration: none;
         }
 
         .social-icons a:hover {
@@ -685,25 +879,22 @@
         .copyright {
             text-align: center;
             padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255,255,255,0.1);
             font-size: 0.9rem;
             color: #aaa;
         }
 
-        /* Responsive */
+        /* ----- Responsive ----- */
         @media (max-width: 992px) {
             .about-content, .contact-content {
                 flex-direction: column;
             }
-            
             .about-img, .about-text, .contact-info, .contact-form {
                 width: 100%;
             }
-            
             .footer-content {
                 flex-direction: column;
             }
-            
             .footer-about, .footer-links, .footer-social {
                 margin-bottom: 30px;
             }
@@ -711,32 +902,29 @@
             .timeline::after {
                 left: 31px;
             }
-
             .timeline-item {
                 width: 100%;
                 padding-left: 70px;
                 padding-right: 25px;
             }
-
             .timeline-item::after {
                 left: 21px;
             }
-
             .left, .right {
                 left: 0;
-            }
-
-            .s7-features {
-                grid-template-columns: 1fr;
             }
 
             .header-info {
                 flex-direction: column;
                 text-align: center;
             }
-
             .personal-details {
                 justify-content: center;
+            }
+
+            .lang-switch {
+                margin-left: 0;
+                margin-top: 10px;
             }
         }
 
@@ -744,44 +932,42 @@
             .menu-toggle {
                 display: block;
             }
-            
             .nav-links {
                 position: fixed;
                 top: 70px;
                 left: -100%;
                 width: 100%;
                 height: calc(100vh - 70px);
-                background: white;
+                background: #fff;
                 flex-direction: column;
                 align-items: center;
                 padding-top: 50px;
                 transition: left 0.3s;
             }
-            
             .nav-links.active {
                 left: 0;
             }
-            
             .nav-links li {
                 margin: 15px 0;
             }
-            
             .hero-content h1 {
                 font-size: 2.5rem;
             }
-            
             .hero-btns {
                 flex-direction: column;
                 align-items: center;
             }
-            
             .btn {
                 width: 200px;
                 text-align: center;
             }
-
             .header-info {
                 margin-top: 15px;
+            }
+
+            .lang-switch {
+                margin-left: 0;
+                margin-top: 10px;
             }
         }
     </style>
@@ -791,263 +977,250 @@
     <header>
         <div class="container">
             <nav class="navbar">
-                <a href="#" class="logo">Électro<span>Tech</span></a>
-                <ul class="nav-links">
-                    <li><a href="#accueil">Accueil</a></li>
-                    <li><a href="#specialites">Spécialités</a></li>
-                    <li><a href="#maintenance">Maintenance & Automatisme</a></li>
-                    <li><a href="#apropos">À Propos</a></li>
-                    <li><a href="#projets">Projets</a></li>
-                    <li><a href="#experience">Expérience</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                <a href="#" class="logo"><i class="fas fa-bolt"></i>ELEC-<span>CONNECT</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#accueil" data-key="nav-home">Accueil</a></li>
+                    <li><a href="#specialites" data-key="nav-specialties">Spécialités</a></li>
+                    <li><a href="#expertise" data-key="nav-expertise">Expertises</a></li>
+                    <li><a href="#apropos" data-key="nav-about">À Propos</a></li>
+                    <li><a href="#projets" data-key="nav-projects">Projets</a></li>
+                    <li><a href="#experience" data-key="nav-experience">Expérience</a></li>
+                    <li><a href="#contact" data-key="nav-contact">Contact</a></li>
+                    <li>
+                        <div class="lang-switch">
+                            <button id="langFr" class="active" onclick="setLanguage('fr')">FR</button>
+                            <button id="langEn" onclick="setLanguage('en')">EN</button>
+                        </div>
+                    </li>
                 </ul>
-                <div class="menu-toggle">
+                <div class="menu-toggle" id="menuToggle">
                     <i class="fas fa-bars"></i>
                 </div>
             </nav>
+
+            <!-- Photo + identité sous le header -->
             <div class="header-info">
                 <div class="header-photo">
-                    <img src="documents/sahnoun.jpg" alt="BEN HAOUALA Sahnoun" width="80" height="80">
+                    <img src="documents/sahnoun.jpg" alt="BEN HAOUALA Sahnoun">
                 </div>
                 <div class="personal-info">
                     <h1>BEN HAOUALA Sahnoun</h1>
                     <div class="personal-details">
-                        <div class="detail-item">
-                            <i class="fas fa-user"></i>
-                            <span>Nom: BEN HAOUALA</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-user"></i>
-                            <span>Prénom: Sahnoun</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-birthday-cake"></i>
-                            <span>Date de naissance: 15/08/1990</span>
-                        </div>
+                        <span class="detail-item"><i class="fas fa-phone"></i> +216 XX XXX XXX</span>
+                        <span class="detail-item"><i class="fas fa-envelope"></i> sahnoun@example.com</span>
+                        <span class="detail-item"><i class="fas fa-map-marker-alt"></i> <span data-key="location">Tunisie</span></span>
+                        <span class="detail-item"><i class="fas fa-calendar-alt"></i> <span data-key="age">24 ans</span></span>
+                        <span class="detail-item"><i class="fas fa-globe"></i> <a href="https://www.elec-connect.tn" target="_blank">www.elec-connect.tn</a></span>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="accueil">
         <div class="container">
             <div class="hero-content">
-                <h1>Technicien Supérieur en Génie Électrique</h1>
-                <p>Expert en maintenance industrielle, automatisme et installations électriques avec une spécialisation en systèmes Siemens Simatic S7-1200</p>
+                <h1>BEN HAOUALA Sahnoun</h1>
+                <p data-key="hero-text">Technicien Supérieur en Génie Électrique — Expert en <strong>Domotique &amp; Maisons Connectées</strong>, <strong>Maintenance Industrielle</strong> et <strong>Développement IoT &amp; Applications Mobiles</strong></p>
                 <div class="hero-btns">
-                    <a href="#projets" class="btn">Voir mes réalisations</a>
-                    <a href="#contact" class="btn btn-outline">Me contacter</a>
+                    <a href="#contact" class="btn" data-key="hero-contact">Me contacter</a>
+                    <a href="#projets" class="btn btn-outline" data-key="hero-projects">Voir mes projets</a>
                 </div>
+                <div class="hero-website">
+                    <a href="https://www.elec-connect.tn" target="_blank" class="btn btn-website">
+                        <i class="fas fa-globe"></i> <span data-key="hero-website">Découvrir mon site www.elec-connect.tn</span>
+                    </a>
+                </div>
+                <a href="#" class="btn btn-pdf"><i class="fas fa-file-pdf"></i> <span data-key="hero-pdf">Télécharger CV (PDF)</span></a>
             </div>
         </div>
     </section>
 
-    <!-- Spécialités Section -->
-    <section id="specialites" class="specialties">
+    <!-- Spécialités -->
+    <section class="specialties" id="specialites">
         <div class="container">
             <div class="section-title">
-                <h2>Mes Spécialités</h2>
-                <p>Domaines d'expertise et compétences techniques</p>
+                <h2 data-key="specialties-title">Mes Spécialités</h2>
             </div>
             <div class="specialties-grid">
                 <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3>Maintenance Industrielle</h3>
-                    <p>Diagnostic, dépannage et maintenance préventive/corrective d'équipements industriels</p>
+                    <div class="specialty-icon icon-domotique"><i class="fas fa-house-signal"></i></div>
+                    <h3 data-key="spec1-title">Domotique &amp; Maisons Connectées</h3>
+                    <p data-key="spec1-desc">Conception et déploiement de solutions domotiques : éclairage, chauffage, volets, sécurité, multimédia et assistants vocaux.</p>
                 </div>
                 <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3>Automatisme Industriel</h3>
-                    <p>Conception, programmation et mise en service d'automates programmables (PLC)</p>
+                    <div class="specialty-icon icon-maintenance"><i class="fas fa-industry"></i></div>
+                    <h3 data-key="spec2-title">Maintenance Industrielle</h3>
+                    <p data-key="spec2-desc">Maintenance préventive et corrective, GMAO, diagnostic de pannes, optimisation des lignes de production.</p>
                 </div>
                 <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-microchip"></i>
-                    </div>
-                    <h3>Simatic S7-1200</h3>
-                    <p>Spécialiste de la programmation et configuration des automates Siemens S7-1200</p>
+                    <div class="specialty-icon icon-iot"><i class="fas fa-code"></i></div>
+                    <h3 data-key="spec3-title">Développement API &amp; Android IoT</h3>
+                    <p data-key="spec3-desc">Conception d'API REST, développement d'applications Android pour piloter des équipements électriques via IoT (MQTT, HTTP).</p>
                 </div>
                 <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <h3>Électricité Bâtiment</h3>
-                    <p>Installations électriques complètes pour bâtiments résidentiels et commerciaux</p>
+                    <div class="specialty-icon icon-domotique"><i class="fas fa-microchip"></i></div>
+                    <h3 data-key="spec4-title">Automatisme &amp; IoT</h3>
+                    <p data-key="spec4-desc">Programmation d'automates (S7-1200), protocoles MQTT, KNX, Zigbee, supervision et télégestion.</p>
                 </div>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertises : 3 cartes -->
+    <section class="expertise-section" id="expertise">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-key="expertise-title">Domaines d'Expertise</h2>
+            </div>
+            <p class="section-subtitle" data-key="expertise-subtitle">Trois compétences clés au service de l'industrie, de l'habitat connecté et de l'IoT</p>
+            <div class="expertise-grid">
+
+                <!-- Carte 1 : Domotique -->
+                <div class="expertise-card">
+                    <div class="expertise-header domotique">
                         <i class="fas fa-home"></i>
+                        <h3 data-key="exp1-title">Domotique &amp; Maisons Connectées</h3>
                     </div>
-                    <h3>Domotique & Maisons Connectées</h3>
-                    <p>Systèmes intelligents pour le contrôle et l'automatisation de l'habitat</p>
-                </div>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-shield-alt"></i>
+                    <div class="expertise-content">
+                        <ul class="expertise-list">
+                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-1">Protocoles : KNX, Zigbee, Z-Wave, WiFi, MQTT</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-2">Centrales : Home Assistant, Jeedom, Vera</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-3">Gestion d'énergie domestique (chauffage, éclairage, solaire)</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-4">Sécurité : vidéosurveillance, détecteurs, serrures connectées</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-5">Assistants vocaux : Amazon Alexa, Google Home</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="exp1-6">Tableaux de bord et supervision à distance</span></li>
+                        </ul>
                     </div>
-                    <h3>Sécurité Électronique</h3>
-                    <p>Installation de systèmes d'alarme et de contrôle d'accès</p>
                 </div>
+
+                <!-- Carte 2 : Maintenance Industrielle -->
+                <div class="expertise-card">
+                    <div class="expertise-header maintenance">
+                        <i class="fas fa-tools"></i>
+                        <h3 data-key="exp2-title">Maintenance Industrielle</h3>
+                    </div>
+                    <div class="expertise-content">
+                        <ul class="expertise-list">
+                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-1">Maintenance préventive et corrective</span></li>
+                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-2">GMAO et gestion des interventions</span></li>
+                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-3">Diagnostic de pannes (électriques, mécaniques, automatismes)</span></li>
+                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-4">Montage, câblage et mise en service d'armoires électriques</span></li>
+                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-5">Maintenance d'automates (S7-1200, S7-300), variateurs et moteurs</span></li>
+                            <li><i class="fas fa-wrench"></i> <span data-key="exp2-6">Normes de sécurité électrique (NF C 15-100, IEC)</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Carte 3 : Développement API & Android IoT -->
+                <div class="expertise-card">
+                    <div class="expertise-header iot">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3 data-key="exp3-title">Développement API &amp; Android IoT</h3>
+                    </div>
+                    <div class="expertise-content">
+                        <ul class="expertise-list">
+                            <li><i class="fas fa-code"></i> <span data-key="exp3-1">Conception d'API RESTful (Node.js, Flask, Spring Boot)</span></li>
+                            <li><i class="fas fa-code"></i> <span data-key="exp3-2">Développement d'applications Android (Kotlin, Java)</span></li>
+                            <li><i class="fas fa-code"></i> <span data-key="exp3-3">Communication MQTT / HTTP avec équipements électriques</span></li>
+                            <li><i class="fas fa-code"></i> <span data-key="exp3-4">Transformation de systèmes manuels en solutions IoT connectées</span></li>
+                            <li><i class="fas fa-code"></i> <span data-key="exp3-5">Bases de données (MySQL, Firebase) pour la télémétrie</span></li>
+                            <li><i class="fas fa-code"></i> <span data-key="exp3-6">Interfaces utilisateur pour le pilotage à distance</span></li>
+                        </ul>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Maintenance et Automatisme Section -->
-    <section id="maintenance" class="maintenance-automation">
+    <!-- À propos -->
+    <section class="about" id="apropos">
         <div class="container">
             <div class="section-title">
-                <h2>Maintenance Industrielle & Automatisme</h2>
-                <p>Expertise technique en systèmes automatisés et maintenance d'équipements industriels</p>
-            </div>
-            <div class="ma-grid">
-                <div class="ma-card">
-                    <div class="ma-header">
-                        <h3>Maintenance Industrielle</h3>
-                        <p>Optimisation de la performance des équipements</p>
-                    </div>
-                    <div class="ma-content">
-                        <p>Interventions techniques pour assurer la continuité de production et réduire les temps d'arrêt machine.</p>
-                        <ul class="ma-list">
-                            <li><i class="fas fa-wrench"></i> Diagnostic et dépannage d'équipements industriels</li>
-                            <li><i class="fas fa-clipboard-check"></i> Maintenance préventive et corrective</li>
-                            <li><i class="fas fa-chart-line"></i> Analyse des pannes et amélioration continue</li>
-                            <li><i class="fas fa-file-alt"></i> Rédaction de procédures de maintenance</li>
-                            <li><i class="fas fa-cogs"></i> Gestion des pièces de rechange</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="ma-card">
-                    <div class="ma-header">
-                        <h3>Automatisme Industriel</h3>
-                        <p>Conception et programmation de systèmes automatisés</p>
-                    </div>
-                    <div class="ma-content">
-                        <p>Développement de solutions d'automatisation pour optimiser les processus industriels.</p>
-                        <ul class="ma-list">
-                            <li><i class="fas fa-code"></i> Programmation d'automates (PLC)</li>
-                            <li><i class="fas fa-project-diagram"></i> Conception de schémas électriques</li>
-                            <li><i class="fas fa-desktop"></i> Interface Homme-Machine (IHM)</li>
-                            <li><i class="fas fa-network-wired"></i> Réseaux industriels (Profibus, Profinet)</li>
-                            <li><i class="fas fa-robot"></i> Intégration de systèmes robotisés</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="ma-card">
-                    <div class="ma-header">
-                        <h3>Simatic S7-1200</h3>
-                        <p>Expertise Siemens</p>
-                    </div>
-                    <div class="ma-content">
-                        <p>Maîtrise complète de la gamme d'automates Siemens S7-1200, des capteurs aux actionneurs.</p>
-                        <ul class="ma-list">
-                            <li><i class="fas fa-laptop-code"></i> Programmation avec TIA Portal</li>
-                            <li><i class="fas fa-sliders-h"></i> Configuration des modules d'extension</li>
-                            <li><i class="fas fa-exchange-alt"></i> Communication industrielle</li>
-                            <li><i class="fas fa-bug"></i> Diagnostic et dépannage avancé</li>
-                            <li><i class="fas fa-sync-alt"></i> Mise à jour des firmwares</li>
-                        </ul>
-                        <div class="s7-1200">
-                            <h4>Applications Simatic S7-1200</h4>
-                            <div class="s7-features">
-                                <div class="s7-feature">Systèmes de convoyage</div>
-                                <div class="s7-feature">Contrôle de processus</div>
-                                <div class="s7-feature">Gestion d'énergie</div>
-                                <div class="s7-feature">Systèmes de pesage</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- À Propos Section -->
-    <section id="apropos">
-        <div class="container">
-            <div class="section-title">
-                <h2>À Propos de Moi</h2>
-                <p>Mon parcours et mes compétences</p>
+                <h2 data-key="about-title">À Propos</h2>
             </div>
             <div class="about-content">
                 <div class="about-img">
-                    <img src="documents/sahnoun.jpg" alt="BEN HAOUALA Sahnoun - Technicien en génie électrique" width="300" height="400">
+                    <img src="documents/sahnoun.jpg" alt="BEN HAOUALA Sahnoun">
                 </div>
                 <div class="about-text">
-                    <h3>BEN HAOUALA Sahnoun - Technicien Supérieur en Génie Électrique</h3>
-                    <p>Avec une formation solide en génie électrique et un Master en informatique industrielle, je possède une expertise complète dans les domaines de la maintenance industrielle, de l'automatisation et des systèmes intelligents.</p>
-                    <p>Spécialiste des automates programmables Siemens, je maîtrise particulièrement la gamme Simatic S7-1200 et son environnement de développement TIA Portal. Je suis capable de concevoir, installer, programmer et maintenir des systèmes automatisés complexes adaptés aux besoins spécifiques de chaque client industriel.</p>
+                    <h3 data-key="about-subtitle">Technicien Supérieur en Génie Électrique</h3>
+                    <p data-key="about-p1">Passionné par l'innovation technologique, je maîtrise trois domaines complémentaires : la <strong>domotique et les maisons connectées</strong>, la <strong>maintenance industrielle</strong>, et le <strong>développement IoT &amp; applications mobiles</strong>. Cette triple compétence me permet d'intervenir aussi bien dans l'habitat intelligent que dans l'environnement industriel, en connectant les systèmes grâce à l'IoT.</p>
+                    <p data-key="about-p2">Je conçois des solutions domotiques sur mesure, développe des API et applications Android pour piloter des équipements électriques à distance, et assure la maintenance des systèmes automatisés. Mon approche allie rigueur technique, innovation et optimisation des performances.</p>
+                    <p>
+                        <i class="fas fa-globe" style="color: var(--secondary);"></i> 
+                        <span data-key="about-website">Retrouvez plus d'informations sur mon site professionnel :</span>
+                        <a href="https://www.elec-connect.tn" target="_blank" style="color: var(--secondary); font-weight: 600; text-decoration: none;">www.elec-connect.tn</a>
+                    </p>
                     <div class="skills">
-                        <span class="skill skill-highlight">Maintenance Industrielle</span>
-                        <span class="skill skill-highlight">Automatisme</span>
-                        <span class="skill skill-highlight">Simatic S7-1200</span>
-                        <span class="skill">Électricité Bâtiment</span>
-                        <span class="skill">Domotique KNX</span>
-                        <span class="skill">Systèmes d'Alarme</span>
-                        <span class="skill">Vidéosurveillance IP</span>
-                        <span class="skill">Automates Programmables</span>
-                        <span class="skill">Réseaux Industriels</span>
-                        <span class="skill">Schémas Électriques</span>
-                        <span class="skill">Diagnostic & Dépannage</span>
+                        <span class="skill skill-highlight" data-key="skill1">Domotique</span>
+                        <span class="skill skill-accent" data-key="skill2">Maintenance industrielle</span>
+                        <span class="skill skill-iot" data-key="skill3">API & Android</span>
+                        <span class="skill" data-key="skill4">KNX / Zigbee</span>
+                        <span class="skill" data-key="skill5">Home Assistant</span>
+                        <span class="skill" data-key="skill6">S7-1200</span>
+                        <span class="skill" data-key="skill7">GMAO</span>
+                        <span class="skill" data-key="skill8">MQTT / REST</span>
+                        <span class="skill" data-key="skill9">Kotlin / Java</span>
+                        <span class="skill skill-website"><a href="https://www.elec-connect.tn" target="_blank"><i class="fas fa-globe"></i> elec-connect.tn</a></span>
                     </div>
-                    <a href="#contact" class="btn" style="margin-top: 20px;">Discutons de votre projet</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projets Section -->
-    <section id="projets" class="projects">
+    <!-- Projets -->
+    <section class="projects" id="projets">
         <div class="container">
             <div class="section-title">
-                <h2>Mes Réalisations</h2>
-                <p>Quelques projets récents</p>
+                <h2 data-key="projects-title">Projets Réalisés</h2>
             </div>
             <div class="projects-grid">
+                <!-- Projet 1 : Domotique -->
                 <div class="project-card">
                     <div class="project-img">
-                        <img src="https://source.unsplash.com/random/600x400/?industrial,automation" alt="Automatisation industrielle">
+                        <img src="https://source.unsplash.com/600x400/?smart-home,interior" alt="Maison connectée">
                     </div>
                     <div class="project-info">
-                        <h3>Automatisation Ligne d'Emballage</h3>
-                        <p>Conception et programmation d'un système automatisé avec Simatic S7-1200 pour une ligne d'emballage alimentaire.</p>
+                        <h3 data-key="proj1-title">Maison connectée 100% domotique</h3>
+                        <p data-key="proj1-desc">Conception et déploiement d'une solution complète : éclairage, chauffage, volets, sécurité, assistants vocaux et supervision.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Automatisme</span>
-                            <span class="project-tag">S7-1200</span>
-                            <span class="project-tag">TIA Portal</span>
+                            <span class="project-tag">KNX</span>
+                            <span class="project-tag">Home Assistant</span>
+                            <span class="project-tag">Alexa</span>
                         </div>
                     </div>
                 </div>
+                <!-- Projet 2 : Maintenance -->
                 <div class="project-card">
                     <div class="project-img">
-                        <img src="https://source.unsplash.com/random/600x400/?maintenance,industry" alt="Maintenance industrielle">
+                        <img src="https://source.unsplash.com/600x400/?factory,maintenance" alt="Maintenance industrielle">
                     </div>
                     <div class="project-info">
-                        <h3>Plan de Maintenance Préventive</h3>
-                        <p>Élaboration et mise en œuvre d'un plan de maintenance préventive pour un parc de machines industrielles.</p>
+                        <h3 data-key="proj2-title">Plan de maintenance préventive</h3>
+                        <p data-key="proj2-desc">Élaboration d'un plan GMAO pour un parc de machines-outils, réduction des arrêts de production de 30 %.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Maintenance</span>
-                            <span class="project-tag">Préventive</span>
                             <span class="project-tag">GMAO</span>
+                            <span class="project-tag">Analyse de risques</span>
+                            <span class="project-tag">Fiabilité</span>
                         </div>
                     </div>
                 </div>
+                <!-- Projet 3 : IoT & Android -->
                 <div class="project-card">
                     <div class="project-img">
-                        <img src="https://source.unsplash.com/random/600x400/?control,system" alt="Système de contrôle">
+                        <img src="https://source.unsplash.com/600x400/?mobile,technology" alt="Application IoT">
                     </div>
                     <div class="project-info">
-                        <h3>Système de Contrôle de Processus</h3>
-                        <p>Développement d'un système de contrôle avec S7-1200 et interface HMI pour un processus chimique.</p>
+                        <h3 data-key="proj3-title">Application Android pour pilotage IoT</h3>
+                        <p data-key="proj3-desc">Développement d'une app Android et d'une API REST pour contrôler à distance des équipements électriques (éclairage, moteurs, capteurs).</p>
                         <div class="project-tags">
-                            <span class="project-tag">Contrôle</span>
-                            <span class="project-tag">IHM</span>
-                            <span class="project-tag">S7-1200</span>
+                            <span class="project-tag">Kotlin</span>
+                            <span class="project-tag">MQTT</span>
+                            <span class="project-tag">REST API</span>
+                            <span class="project-tag">Firebase</span>
                         </div>
                     </div>
                 </div>
@@ -1055,120 +1228,109 @@
         </div>
     </section>
 
-    <!-- Expérience Section -->
-    <section id="experience">
+    <!-- Expérience -->
+    <section class="experience" id="experience">
         <div class="container">
             <div class="section-title">
-                <h2>Mon Parcours</h2>
-                <p>Formation et expérience professionnelle</p>
+                <h2 data-key="experience-title">Expérience Professionnelle</h2>
             </div>
             <div class="timeline">
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <h3>Master en Informatique Industrielle</h3>
-                        <h4>Université de Technologie</h4>
-                        <p>Spécialisation en systèmes embarqués, réseaux industriels et automatisme.</p>
-                        <a href="documents/.......pdf" class="btn btn-pdf" download>
-                            <i class="fas fa-file-pdf"></i> Télécharger le diplôme
-                        </a>
+                        <h3><i class="fas fa-home"></i> <span data-key="exp-item1-title">Chargé de projets domotique</span></h3>
+                        <h4 data-key="exp-item1-sub">Smart Home Solutions | 2023 - 2024</h4>
+                        <p>
+                            <span class="badge badge-domotique" data-key="badge-domotique">Domotique</span>
+                            <span data-key="exp-item1-desc">Étude, conception et déploiement de solutions domotiques pour particuliers et bureaux. Intégration KNX, Zigbee, Home Assistant.</span>
+                        </p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
-                        <h3>Technicien Supérieur en Génie Électrique</h3>
-                        <h4>Lycée Technique</h4>
-                        <p>Formation complète en électricité, électronique et automatismes.</p>
-                        <a href="documents/diplome-bts.pdf" class="btn btn-pdf" download>
-                            <i class="fas fa-file-pdf"></i> Télécharger le diplôme
-                        </a>
+                        <h3><i class="fas fa-tools"></i> <span data-key="exp-item2-title">Technicien Maintenance</span></h3>
+                        <h4 data-key="exp-item2-sub">Entreprise ABC Industrie | 2022 - 2023</h4>
+                        <p>
+                            <span class="badge badge-maintenance" data-key="badge-maintenance">Maintenance</span>
+                            <span data-key="exp-item2-desc">Maintenance des automates (S7-1200), supervision des lignes de production, optimisation des temps d'arrêt.</span>
+                        </p>
                     </div>
                 </div>
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <h3>Certification Siemens S7-1200</h3>
-                        <h4>Centre de Formation Siemens</h4>
-                        <p>Formation avancée sur la programmation et la maintenance des automates S7-1200.</p>
-                        <a href="documents/certification-s7-1200.pdf" class="btn btn-pdf" download>
-                            <i class="fas fa-file-pdf"></i> Télécharger la certification
-                        </a>
+                        <h3><i class="fas fa-code"></i> <span data-key="exp-item3-title">Développeur IoT - Freelance</span></h3>
+                        <h4 data-key="exp-item3-sub">Projets personnels | 2023 - 2024</h4>
+                        <p>
+                            <span class="badge badge-iot" data-key="badge-iot">IoT</span>
+                            <span data-key="exp-item3-desc">Conception d'API REST et d'applications Android pour le pilotage d'équipements électriques via MQTT. Transformation de systèmes manuels en solutions connectées.</span>
+                        </p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
-                        <h3>Technicien Maintenance Industrielle</h3>
-                        <h4>Société Industrielle</h4>
-                        <p>Maintenance préventive et corrective d'équipements automatisés avec automates Siemens.</p>
-                        <a href="documents/.......pdf" class="btn btn-pdf" download>
-                            <i class="fas fa-file-pdf"></i> Télécharger la certification
-                        </a>
-                    </div>
-                </div>
-                <div class="timeline-item left">
-                    <div class="timeline-content">
-                        <h3>Automaticien</h3>
-                        <h4>Entreprise d'Automatisme</h4>
-                        <p>Conception et programmation de systèmes automatisés avec S7-1200 et TIA Portal.</p>
-                        <a href="documents/.........pdf" class="btn btn-pdf" download>
-                            <i class="fas fa-file-pdf"></i> Télécharger la certification
-                        </a>
+                        <h3><i class="fas fa-graduation-cap"></i> <span data-key="exp-item4-title">Projet de fin d'études</span></h3>
+                        <h4 data-key="exp-item4-sub">Institut Supérieur des Technologies</h4>
+                        <p>
+                            <span class="badge badge-domotique" data-key="badge-domotique">Domotique</span>
+                            <span class="badge badge-maintenance" data-key="badge-maintenance">Maintenance</span>
+                            <span class="badge badge-iot" data-key="badge-iot">IoT</span>
+                            <span data-key="exp-item4-desc">Conception d'une maison connectée autonome en énergie, avec application Android de pilotage et étude de maintenance préventive.</span>
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
+    <!-- Contact -->
+    <section class="contact" id="contact">
         <div class="container">
             <div class="section-title">
-                <h2>Contact</h2>
-                <p>Discutons de votre projet</p>
+                <h2 data-key="contact-title">Contactez-moi</h2>
             </div>
             <div class="contact-content">
                 <div class="contact-info">
-                    <h3>Travaillons Ensemble</h3>
-                    <p>Que vous ayez besoin d'une intervention de maintenance, d'un système automatisé ou d'une installation électrique, je suis à votre écoute pour étudier votre projet.</p>
+                    <h3 data-key="contact-subtitle">Parlons de votre projet</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;" data-key="contact-text">Que ce soit pour une maison connectée, une maintenance industrielle ou une solution IoT sur mesure, je suis à votre écoute.</p>
                     <div class="contact-details">
                         <div class="contact-detail">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Localisation</h4>
-                                <p>01, rue manfalouti jemmel 5020, Tunisie</p>
-                            </div>
+                            <i class="fas fa-phone"></i>
+                            <span>+216 XX XXX XXX</span>
                         </div>
                         <div class="contact-detail">
                             <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>iot.sahnoun@gmail.com</p>
-                            </div>
+                            <span>sahnoun@example.com</span>
                         </div>
                         <div class="contact-detail">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Téléphone</h4>
-                                <p>00216 29 328 870</p>
-                            </div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-key="location">Tunisie</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fab fa-linkedin"></i>
+                            <span>linkedin.com/in/sahnoun</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-globe"></i>
+                            <a href="https://www.elec-connect.tn" target="_blank">www.elec-connect.tn</a>
                         </div>
                     </div>
+                    <a href="#" class="btn btn-pdf"><i class="fas fa-file-pdf"></i> <span data-key="hero-pdf">Télécharger CV (PDF)</span></a>
                 </div>
                 <div class="contact-form">
-                    <form id="contactForm">
+                    <form>
                         <div class="form-group">
-                            <input type="text" class="form-control" id="name" placeholder="Votre Nom" required>
+                            <input type="text" class="form-control" placeholder="Votre nom" data-key="form-name" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" class="form-control" id="email" placeholder="Votre Email" required>
+                            <input type="email" class="form-control" placeholder="Votre email" data-key="form-email" required>
                         </div>
                         <div class="form-group">
-                            <input type="text" class="form-control" id="subject" placeholder="Sujet">
+                            <input type="text" class="form-control" placeholder="Objet" data-key="form-subject">
                         </div>
                         <div class="form-group">
-                            <textarea class="form-control" id="message" placeholder="Votre Message" required></textarea>
+                            <textarea class="form-control" placeholder="Décrivez votre besoin..." data-key="form-message" required></textarea>
                         </div>
-                        <button type="submit" class="btn">Envoyer le message</button>
+                        <button type="submit" class="btn" data-key="form-send">Envoyer</button>
                     </form>
-                    <div id="formMessage" style="display: none; margin-top: 20px; padding: 10px; border-radius: 5px;"></div>
                 </div>
             </div>
         </div>
@@ -1179,87 +1341,281 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-about">
-                    <h3>BEN HAOUALA Sahnoun</h3>
-                    <p>Technicien supérieur en génie électrique spécialisé en maintenance industrielle, automatisme et systèmes Siemens Simatic S7-1200.</p>
+                    <a href="#" class="logo-footer"><i class="fas fa-bolt"></i>ELEC-<span>CONNECT</span></a>
+                    <p style="margin-top: 15px;" data-key="footer-desc">Technicien Supérieur en Génie Électrique — Expert en Domotique, Maintenance Industrielle et Développement IoT &amp; Android.</p>
+                    <a href="https://www.elec-connect.tn" target="_blank" class="website-link">
+                        <i class="fas fa-globe"></i> www.elec-connect.tn
+                    </a>
                 </div>
                 <div class="footer-links">
-                    <h3>Liens Rapides</h3>
+                    <h3 data-key="footer-links-title">Liens rapides</h3>
                     <ul>
-                        <li><a href="#accueil">Accueil</a></li>
-                        <li><a href="#specialites">Spécialités</a></li>
-                        <li><a href="#maintenance">Maintenance & Automatisme</a></li>
-                        <li><a href="#apropos">À Propos</a></li>
-                        <li><a href="#projets">Projets</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#accueil" data-key="nav-home">Accueil</a></li>
+                        <li><a href="#specialites" data-key="nav-specialties">Spécialités</a></li>
+                        <li><a href="#expertise" data-key="nav-expertise">Expertises</a></li>
+                        <li><a href="#projets" data-key="nav-projects">Projets</a></li>
+                        <li><a href="#contact" data-key="nav-contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-social">
-                    <h3>Réseaux Sociaux</h3>
+                    <h3 data-key="footer-social-title">Suivez-moi</h3>
                     <div class="social-icons">
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2023 BEN HAOUALA Sahnoun. Tous droits réservés.</p>
+                <span data-key="copyright">&copy; 2025 BEN HAOUALA Sahnoun — ELEC-CONNECT. Tous droits réservés.</span>
             </div>
         </div>
     </footer>
 
+    <!-- Scripts -->
     <script>
         // Menu mobile
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
         });
 
-        // Navigation fluide
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Fermer le menu mobile si ouvert
-                    document.querySelector('.nav-links').classList.remove('active');
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ----- Traductions -----
+        const translations = {
+            fr: {
+                "nav-home": "Accueil",
+                "nav-specialties": "Spécialités",
+                "nav-expertise": "Expertises",
+                "nav-about": "À Propos",
+                "nav-projects": "Projets",
+                "nav-experience": "Expérience",
+                "nav-contact": "Contact",
+                "location": "Tunisie",
+                "age": "24 ans",
+                "hero-text": "Technicien Supérieur en Génie Électrique — Expert en <strong>Domotique &amp; Maisons Connectées</strong>, <strong>Maintenance Industrielle</strong> et <strong>Développement IoT &amp; Applications Mobiles</strong>",
+                "hero-contact": "Me contacter",
+                "hero-projects": "Voir mes projets",
+                "hero-website": "Découvrir mon site www.elec-connect.tn",
+                "hero-pdf": "Télécharger CV (PDF)",
+                "specialties-title": "Mes Spécialités",
+                "spec1-title": "Domotique &amp; Maisons Connectées",
+                "spec1-desc": "Conception et déploiement de solutions domotiques : éclairage, chauffage, volets, sécurité, multimédia et assistants vocaux.",
+                "spec2-title": "Maintenance Industrielle",
+                "spec2-desc": "Maintenance préventive et corrective, GMAO, diagnostic de pannes, optimisation des lignes de production.",
+                "spec3-title": "Développement API &amp; Android IoT",
+                "spec3-desc": "Conception d'API REST, développement d'applications Android pour piloter des équipements électriques via IoT (MQTT, HTTP).",
+                "spec4-title": "Automatisme &amp; IoT",
+                "spec4-desc": "Programmation d'automates (S7-1200), protocoles MQTT, KNX, Zigbee, supervision et télégestion.",
+                "expertise-title": "Domaines d'Expertise",
+                "expertise-subtitle": "Trois compétences clés au service de l'industrie, de l'habitat connecté et de l'IoT",
+                "exp1-title": "Domotique &amp; Maisons Connectées",
+                "exp1-1": "Protocoles : KNX, Zigbee, Z-Wave, WiFi, MQTT",
+                "exp1-2": "Centrales : Home Assistant, Jeedom, Vera",
+                "exp1-3": "Gestion d'énergie domestique (chauffage, éclairage, solaire)",
+                "exp1-4": "Sécurité : vidéosurveillance, détecteurs, serrures connectées",
+                "exp1-5": "Assistants vocaux : Amazon Alexa, Google Home",
+                "exp1-6": "Tableaux de bord et supervision à distance",
+                "exp2-title": "Maintenance Industrielle",
+                "exp2-1": "Maintenance préventive et corrective",
+                "exp2-2": "GMAO et gestion des interventions",
+                "exp2-3": "Diagnostic de pannes (électriques, mécaniques, automatismes)",
+                "exp2-4": "Montage, câblage et mise en service d'armoires électriques",
+                "exp2-5": "Maintenance d'automates (S7-1200, S7-300), variateurs et moteurs",
+                "exp2-6": "Normes de sécurité électrique (NF C 15-100, IEC)",
+                "exp3-title": "Développement API &amp; Android IoT",
+                "exp3-1": "Conception d'API RESTful (Node.js, Flask, Spring Boot)",
+                "exp3-2": "Développement d'applications Android (Kotlin, Java)",
+                "exp3-3": "Communication MQTT / HTTP avec équipements électriques",
+                "exp3-4": "Transformation de systèmes manuels en solutions IoT connectées",
+                "exp3-5": "Bases de données (MySQL, Firebase) pour la télémétrie",
+                "exp3-6": "Interfaces utilisateur pour le pilotage à distance",
+                "about-title": "À Propos",
+                "about-subtitle": "Technicien Supérieur en Génie Électrique",
+                "about-p1": "Passionné par l'innovation technologique, je maîtrise trois domaines complémentaires : la <strong>domotique et les maisons connectées</strong>, la <strong>maintenance industrielle</strong>, et le <strong>développement IoT &amp; applications mobiles</strong>. Cette triple compétence me permet d'intervenir aussi bien dans l'habitat intelligent que dans l'environnement industriel, en connectant les systèmes grâce à l'IoT.",
+                "about-p2": "Je conçois des solutions domotiques sur mesure, développe des API et applications Android pour piloter des équipements électriques à distance, et assure la maintenance des systèmes automatisés. Mon approche allie rigueur technique, innovation et optimisation des performances.",
+                "about-website": "Retrouvez plus d'informations sur mon site professionnel :",
+                "skill1": "Domotique",
+                "skill2": "Maintenance industrielle",
+                "skill3": "API & Android",
+                "skill4": "KNX / Zigbee",
+                "skill5": "Home Assistant",
+                "skill6": "S7-1200",
+                "skill7": "GMAO",
+                "skill8": "MQTT / REST",
+                "skill9": "Kotlin / Java",
+                "projects-title": "Projets Réalisés",
+                "proj1-title": "Maison connectée 100% domotique",
+                "proj1-desc": "Conception et déploiement d'une solution complète : éclairage, chauffage, volets, sécurité, assistants vocaux et supervision.",
+                "proj2-title": "Plan de maintenance préventive",
+                "proj2-desc": "Élaboration d'un plan GMAO pour un parc de machines-outils, réduction des arrêts de production de 30 %.",
+                "proj3-title": "Application Android pour pilotage IoT",
+                "proj3-desc": "Développement d'une app Android et d'une API REST pour contrôler à distance des équipements électriques (éclairage, moteurs, capteurs).",
+                "experience-title": "Expérience Professionnelle",
+                "exp-item1-title": "Chargé de projets domotique",
+                "exp-item1-sub": "Smart Home Solutions | 2023 - 2024",
+                "exp-item1-desc": "Étude, conception et déploiement de solutions domotiques pour particuliers et bureaux. Intégration KNX, Zigbee, Home Assistant.",
+                "exp-item2-title": "Technicien Maintenance",
+                "exp-item2-sub": "Entreprise ABC Industrie | 2022 - 2023",
+                "exp-item2-desc": "Maintenance des automates (S7-1200), supervision des lignes de production, optimisation des temps d'arrêt.",
+                "exp-item3-title": "Développeur IoT - Freelance",
+                "exp-item3-sub": "Projets personnels | 2023 - 2024",
+                "exp-item3-desc": "Conception d'API REST et d'applications Android pour le pilotage d'équipements électriques via MQTT. Transformation de systèmes manuels en solutions connectées.",
+                "exp-item4-title": "Projet de fin d'études",
+                "exp-item4-sub": "Institut Supérieur des Technologies",
+                "exp-item4-desc": "Conception d'une maison connectée autonome en énergie, avec application Android de pilotage et étude de maintenance préventive.",
+                "badge-domotique": "Domotique",
+                "badge-maintenance": "Maintenance",
+                "badge-iot": "IoT",
+                "contact-title": "Contactez-moi",
+                "contact-subtitle": "Parlons de votre projet",
+                "contact-text": "Que ce soit pour une maison connectée, une maintenance industrielle ou une solution IoT sur mesure, je suis à votre écoute.",
+                "form-name": "Votre nom",
+                "form-email": "Votre email",
+                "form-subject": "Objet",
+                "form-message": "Décrivez votre besoin...",
+                "form-send": "Envoyer",
+                "footer-desc": "Technicien Supérieur en Génie Électrique — Expert en Domotique, Maintenance Industrielle et Développement IoT &amp; Android.",
+                "footer-links-title": "Liens rapides",
+                "footer-social-title": "Suivez-moi",
+                "copyright": "© 2025 BEN HAOUALA Sahnoun — ELEC-CONNECT. Tous droits réservés."
+            },
+            en: {
+                "nav-home": "Home",
+                "nav-specialties": "Specialties",
+                "nav-expertise": "Expertise",
+                "nav-about": "About",
+                "nav-projects": "Projects",
+                "nav-experience": "Experience",
+                "nav-contact": "Contact",
+                "location": "Tunisia",
+                "age": "24 years old",
+                "hero-text": "Senior Electrical Engineering Technician — Expert in <strong>Home Automation &amp; Smart Homes</strong>, <strong>Industrial Maintenance</strong> and <strong>IoT Development &amp; Mobile Apps</strong>",
+                "hero-contact": "Contact me",
+                "hero-projects": "View my projects",
+                "hero-website": "Discover my website www.elec-connect.tn",
+                "hero-pdf": "Download CV (PDF)",
+                "specialties-title": "My Specialties",
+                "spec1-title": "Home Automation &amp; Smart Homes",
+                "spec1-desc": "Design and deployment of home automation solutions: lighting, heating, shutters, security, multimedia and voice assistants.",
+                "spec2-title": "Industrial Maintenance",
+                "spec2-desc": "Preventive and corrective maintenance, CMMS, fault diagnosis, production line optimization.",
+                "spec3-title": "API &amp; Android IoT Development",
+                "spec3-desc": "REST API design, Android app development to control electrical equipment via IoT (MQTT, HTTP).",
+                "spec4-title": "Automation &amp; IoT",
+                "spec4-desc": "PLC programming (S7-1200), MQTT, KNX, Zigbee protocols, supervision and remote management.",
+                "expertise-title": "Areas of Expertise",
+                "expertise-subtitle": "Three key skills serving industry, connected homes and IoT",
+                "exp1-title": "Home Automation &amp; Smart Homes",
+                "exp1-1": "Protocols: KNX, Zigbee, Z-Wave, WiFi, MQTT",
+                "exp1-2": "Hubs: Home Assistant, Jeedom, Vera",
+                "exp1-3": "Home energy management (heating, lighting, solar)",
+                "exp1-4": "Security: video surveillance, detectors, smart locks",
+                "exp1-5": "Voice assistants: Amazon Alexa, Google Home",
+                "exp1-6": "Dashboards and remote supervision",
+                "exp2-title": "Industrial Maintenance",
+                "exp2-1": "Preventive and corrective maintenance",
+                "exp2-2": "CMMS and intervention management",
+                "exp2-3": "Fault diagnosis (electrical, mechanical, automation)",
+                "exp2-4": "Assembly, wiring and commissioning of electrical cabinets",
+                "exp2-5": "Maintenance of PLCs (S7-1200, S7-300), drives and motors",
+                "exp2-6": "Electrical safety standards (NF C 15-100, IEC)",
+                "exp3-title": "API &amp; Android IoT Development",
+                "exp3-1": "RESTful API design (Node.js, Flask, Spring Boot)",
+                "exp3-2": "Android application development (Kotlin, Java)",
+                "exp3-3": "MQTT / HTTP communication with electrical equipment",
+                "exp3-4": "Transforming manual systems into connected IoT solutions",
+                "exp3-5": "Databases (MySQL, Firebase) for telemetry",
+                "exp3-6": "User interfaces for remote control",
+                "about-title": "About Me",
+                "about-subtitle": "Senior Electrical Engineering Technician",
+                "about-p1": "Passionate about technological innovation, I master three complementary fields: <strong>home automation and smart homes</strong>, <strong>industrial maintenance</strong>, and <strong>IoT development &amp; mobile applications</strong>. This triple expertise allows me to intervene in smart buildings, industrial environments, and connect systems through IoT.",
+                "about-p2": "I design custom home automation solutions, develop APIs and Android apps to control electrical equipment remotely, and ensure the maintenance of automated systems. My approach combines technical rigor, innovation, and performance optimization.",
+                "about-website": "Find more information on my professional website:",
+                "skill1": "Home Automation",
+                "skill2": "Industrial Maintenance",
+                "skill3": "API & Android",
+                "skill4": "KNX / Zigbee",
+                "skill5": "Home Assistant",
+                "skill6": "S7-1200",
+                "skill7": "CMMS",
+                "skill8": "MQTT / REST",
+                "skill9": "Kotlin / Java",
+                "projects-title": "Completed Projects",
+                "proj1-title": "100% smart connected home",
+                "proj1-desc": "Design and deployment of a complete solution: lighting, heating, shutters, security, voice assistants and supervision.",
+                "proj2-title": "Preventive maintenance plan",
+                "proj2-desc": "Development of a CMMS plan for a machine tool fleet, reducing production downtime by 30%.",
+                "proj3-title": "Android app for IoT control",
+                "proj3-desc": "Development of an Android app and REST API to remotely control electrical equipment (lighting, motors, sensors).",
+                "experience-title": "Professional Experience",
+                "exp-item1-title": "Home Automation Project Manager",
+                "exp-item1-sub": "Smart Home Solutions | 2023 - 2024",
+                "exp-item1-desc": "Study, design and deployment of home automation solutions for individuals and offices. Integration of KNX, Zigbee, Home Assistant.",
+                "exp-item2-title": "Maintenance Technician",
+                "exp-item2-sub": "ABC Industry Company | 2022 - 2023",
+                "exp-item2-desc": "Maintenance of PLCs (S7-1200), production line supervision, downtime optimization.",
+                "exp-item3-title": "IoT Developer - Freelance",
+                "exp-item3-sub": "Personal Projects | 2023 - 2024",
+                "exp-item3-desc": "Design of REST APIs and Android apps for controlling electrical equipment via MQTT. Transforming manual systems into connected solutions.",
+                "exp-item4-title": "Final Year Project",
+                "exp-item4-sub": "Higher Institute of Technology",
+                "exp-item4-desc": "Design of an energy-autonomous connected home with Android control app and preventive maintenance study.",
+                "badge-domotique": "Home Automation",
+                "badge-maintenance": "Maintenance",
+                "badge-iot": "IoT",
+                "contact-title": "Contact Me",
+                "contact-subtitle": "Let's talk about your project",
+                "contact-text": "Whether for a smart home, industrial maintenance or a custom IoT solution, I'm here to listen.",
+                "form-name": "Your name",
+                "form-email": "Your email",
+                "form-subject": "Subject",
+                "form-message": "Describe your needs...",
+                "form-send": "Send",
+                "footer-desc": "Senior Electrical Engineering Technician — Expert in Home Automation, Industrial Maintenance and IoT &amp; Android Development.",
+                "footer-links-title": "Quick Links",
+                "footer-social-title": "Follow me",
+                "copyright": "© 2025 BEN HAOUALA Sahnoun — ELEC-CONNECT. All rights reserved."
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('langFr').classList.toggle('active', lang === 'fr');
+            document.getElementById('langEn').classList.toggle('active', lang === 'en');
+
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key] !== undefined) {
+                    if (el.innerHTML.includes('<strong>') || el.innerHTML.includes('&')) {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
                 }
             });
-        });
 
-        // Gestion des téléchargements PDF
-        document.querySelectorAll('.btn-pdf').forEach(button => {
-            button.addEventListener('click', function(e) {
-                // Dans une vraie implémentation, le fichier serait téléchargé automatiquement
-                // grâce à l'attribut "download" dans le lien
-                console.log('Téléchargement du PDF: ' + this.getAttribute('href'));
+            document.querySelectorAll('input[data-key], textarea[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key] !== undefined) {
+                    el.placeholder = translations[lang][key];
+                }
             });
-        });
 
-        // Gestion du formulaire de contact
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formMessage = document.getElementById('formMessage');
-            formMessage.style.display = 'block';
-            formMessage.innerHTML = '<div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 5px;">Message envoyé avec succès! Je vous répondrai dans les plus brefs délais.</div>';
-            
-            // Réinitialiser le formulaire
-            this.reset();
-            
-            // Masquer le message après 5 secondes
-            setTimeout(() => {
-                formMessage.style.display = 'none';
-            }, 5000);
-        });
+            document.documentElement.lang = lang;
+        }
+
+        setLanguage('fr');
     </script>
 </body>
 </html>
